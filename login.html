@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - InvestorBridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eef3f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 1.5rem;
+      background-color: #007bff;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .footer a {
+      text-decoration: none;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2>User Login</h2>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <button type="submit">Login</button>
+  </form>
+  <div class="footer">
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+  </div>
+</div>
+
+<script>
+  document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const matchedUser = users.find(user => user.email === email && user.password === password);
+
+    if (!matchedUser) {
+      alert("Invalid email or password.");
+      return;
+    }
+
+    // Save session
+    sessionStorage.setItem("loggedInUser", JSON.stringify(matchedUser));
+
+    alert("Login successful!");
+
+    // Redirect based on role
+    switch (matchedUser.role) {
+      case "investor":
+        window.location.href = "investor-dashboard.html";
+        break;
+      case "business_person":
+        window.location.href = "business-dashboard.html";
+        break;
+      case "advisor":
+        window.location.href = "advisor-dashboard.html";
+        break;
+      case "banker":
+        window.location.href = "banker-dashboard.html";
+        break;
+      default:
+        alert("Unknown role: " + matchedUser.role);
+    }
+  });
+</script>
+
+</body>
+</html>
